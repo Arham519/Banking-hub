@@ -368,7 +368,7 @@
             <a href="[TWITTER_URL]" class="btn-icon btn-outline" style="color: var(--white); border-color: rgba(255,255,255,0.2);" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
           </div>
           <div style="margin-top: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.8);">
-            <i class="fa-solid fa-envelope text-gold"></i> <a href="mailto:arhamsaab0@gmail.com" style="color: rgba(255,255,255,0.9); text-decoration: underline;">arhamsaab0@gmail.com</a>
+            <i class="fa-solid fa-envelope text-gold"></i> <a href="mailto:[OWNER_EMAIL]" style="color: rgba(255,255,255,0.9); text-decoration: underline;">[OWNER_EMAIL]</a>
           </div>
         </div>
 
@@ -508,7 +508,13 @@
             <h4 style="color: var(--navy); font-size: 1.1rem; margin-bottom: 0.25rem;">${fp.name}</h4>
             <div style="font-size: 0.85rem; color: var(--emerald); font-weight: 600; margin-bottom: 0.5rem;">Model: ${fp.model}</div>
             <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>Tenure:</strong> ${fp.tenure} &bull; <strong>Purpose:</strong> ${fp.purpose}</p>
-            <a href="../calculator.html?bank=${currentBank.id}" class="btn btn-outline btn-sm">Calculate Installment <i class="fa-solid fa-arrow-right"></i></a>
+            ${fp.rate ? `
+              <div style="margin: 0.6rem 0; padding: 0.6rem 0.85rem; background: var(--bg-light); border-radius: 6px; font-size: 0.88rem;">
+                <div style="font-weight: 700; color: var(--navy);"><i class="fa-solid fa-percent text-gold"></i> Indicative Profit / Markup Rate: <span style="color: var(--primary);">${fp.rate}</span></div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;"><i class="fa-solid fa-clock"></i> ${fp.rate_meta || 'Last updated: 20 Nov 2026. Source: Meezan Bank / SBP'}</div>
+              </div>
+            ` : ''}
+            <a href="../calculator.html?bank=${currentBank.id}" class="btn btn-outline btn-sm" style="margin-top: 0.35rem;">Calculate Installment <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         `).join('');
 

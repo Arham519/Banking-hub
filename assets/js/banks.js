@@ -61,6 +61,12 @@ const PBH_Banks = (() => {
         <p class="bank-card-desc">${bank.short_description}</p>
 
         <div class="bank-info-table">
+          ${bank.tagline ? `
+          <div class="bank-info-row">
+            <span class="bank-info-label">Tagline</span>
+            <span class="bank-info-val"><em>"${bank.tagline}"</em></span>
+          </div>
+          ` : ''}
           <div class="bank-info-row">
             <span class="bank-info-label">Network</span>
             <span class="bank-info-val">${bank.branches}</span>

@@ -74,7 +74,7 @@ const PBH = (() => {
       const text = bank.logo_text || (bank.name ? bank.name.substring(0, 3) : 'BNK');
       if (bank.logo) {
         const logoSrc = bank.logo.startsWith('http') ? bank.logo : prefix + bank.logo;
-        return `<div class="bank-logo-wrap"><img src="${logoSrc}" alt="${bank.name} Logo" class="bank-card-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="bank-logo-avatar" style="display:none;background-color:${accent}">${text}</div></div>`;
+        return `<div class="bank-logo-wrap"><img src="${logoSrc}" alt="${bank.name} logo" class="bank-card-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="bank-logo-avatar" style="display:none;background-color:${accent}">${text}</div></div>`;
       }
       return `<div class="bank-logo-avatar" style="background-color:${accent}">${text}</div>`;
     },
@@ -213,30 +213,32 @@ const PBH = (() => {
 
       if (product.method === 'islamic_murabaha') {
         // Murabaha: Cost-plus fixed markup
-        totalProfitOrInterest = principal * annualRate * tenureYears;
-        totalPayable = principal + totalProfitOrInterest;
-        monthlyPayment = totalPayable / tenureMonths;
+        const rawProfit = principal * annualRate * tenureYears;
+        monthlyPayment = Math.round((principal + rawProfit) / tenureMonths);
+        totalPayable = monthlyPayment * tenureMonths;
+        totalProfitOrInterest = totalPayable - principal;
 
         let bal = principal;
-        const monthlyPrincipal = principal / tenureMonths;
-        const monthlyProfit = totalProfitOrInterest / tenureMonths;
+        const avgProfit = Math.round(totalProfitOrInterest / tenureMonths);
+        const avgPrincipal = monthlyPayment - avgProfit;
         for (let m = 1; m <= Math.min(tenureMonths, 36); m++) {
-          bal -= monthlyPrincipal;
+          bal = Math.max(0, bal - avgPrincipal);
           schedule.push({
             month: m,
             payment: monthlyPayment,
-            principalPortion: monthlyPrincipal,
-            profitPortion: monthlyProfit,
-            remainingBalance: Math.max(0, bal)
+            principalPortion: avgPrincipal,
+            profitPortion: avgProfit,
+            remainingBalance: bal
           });
         }
       } else if (product.method === 'islamic_diminishing_musharakah' || product.method === 'conventional_reducing' || product.method === 'islamic_ijarah') {
         // Reducing Balance Formula
         if (monthlyRate === 0) {
-          monthlyPayment = principal / tenureMonths;
+          monthlyPayment = Math.round(principal / tenureMonths);
         } else {
-          monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) /
-                           (Math.pow(1 + monthlyRate, tenureMonths) - 1);
+          const rawPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) /
+                             (Math.pow(1 + monthlyRate, tenureMonths) - 1);
+          monthlyPayment = Math.round(rawPayment);
         }
         totalPayable = monthlyPayment * tenureMonths;
         totalProfitOrInterest = totalPayable - principal;
@@ -244,15 +246,15 @@ const PBH = (() => {
         let currentBal = principal;
         const sampleLimit = Math.min(tenureMonths, 36); // first 36 months for preview
         for (let m = 1; m <= sampleLimit; m++) {
-          const interestShare = currentBal * monthlyRate;
+          const interestShare = Math.round(currentBal * monthlyRate);
           const principalShare = monthlyPayment - interestShare;
-          currentBal -= principalShare;
+          currentBal = Math.max(0, currentBal - principalShare);
           schedule.push({
             month: m,
             payment: monthlyPayment,
             principalPortion: principalShare,
             profitPortion: interestShare,
-            remainingBalance: Math.max(0, currentBal)
+            remainingBalance: currentBal
           });
         }
       }

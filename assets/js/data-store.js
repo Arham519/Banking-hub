@@ -63,25 +63,31 @@ const PBH_STORE = {
         "Contactless NFC enabled cards"
       ],
       "financing_products": [
-        {
-          "name": "Easy Home Financing",
-          "model": "Diminishing Musharakah",
-          "tenure": "3 to 25 years",
-          "purpose": "Home purchase, construction, or renovation"
-        },
-        {
-          "name": "Car Ijarah",
-          "model": "Islamic Rental / Lease Agreement",
-          "tenure": "1 to 5 years",
-          "purpose": "New, used, and imported vehicle financing"
-        },
-        {
-          "name": "Labbaik Hajj & Umrah",
-          "model": "Service Ijarah",
-          "tenure": "12 to 36 months",
-          "purpose": "Pilgrimage travel financing"
-        }
-      ],
+      {
+            "name": "Easy Home Financing",
+            "model": "Diminishing Musharakah",
+            "tenure": "3 to 25 years",
+            "purpose": "Home purchase, construction, or renovation",
+            "rate": "1-Year KIBOR + 2.75% to 3.50% (Indicative 18.50% p.a.)",
+            "rate_meta": "Last updated: 20 Nov 2026. Source: Meezan Bank / SBP"
+      },
+      {
+            "name": "Car Ijarah",
+            "model": "Islamic Rental / Lease Agreement",
+            "tenure": "1 to 5 years",
+            "purpose": "New, used, and imported vehicle financing",
+            "rate": "1-Year KIBOR + 2.50% to 3.00% (Indicative 19.25% p.a.)",
+            "rate_meta": "Last updated: 20 Nov 2026. Source: Meezan Bank / SBP"
+      },
+      {
+            "name": "Labbaik Hajj & Umrah",
+            "model": "Service Ijarah",
+            "tenure": "12 to 36 months",
+            "purpose": "Pilgrimage travel financing",
+            "rate": "0.00% Mark-up / Profit (Installment plan at actual package cost)",
+            "rate_meta": "Last updated: 20 Nov 2026. Source: Meezan Bank / SBP"
+      }
+],
       "eligibility_criteria": [
         "Pakistani citizen holding valid CNIC / NICOP",
         "Minimum age 21 years at application, up to 60-65 years at maturity",

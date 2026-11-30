@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="p6JsA88ceniE2iw0cQaG5Ob7CXa4Hrxc9ukAzGA250" />
   <title>Banking Hub – Complete Directory, Islamic Banking &amp; Financing Comparison</title>
   <meta name="description" content="Explore and compare all major commercial and Islamic banks in Pakistan. Calculate home, car, and personal financing installments, view verified branches, ATMs, and digital banking services.">
   <link rel="canonical" href="https://arham519.github.io/Banking-hub/">
@@ -42,7 +43,7 @@
         "Organization"
       ],
       "@id": "https://arham519.github.io/Banking-hub/#organization",
-      "email": "arhamsaab0@gmail.com",
+      "email": "[OWNER_EMAIL]",
       "name": "Banking Hub",
       "alternateName": [
         "Pakistan Banking Hub",
@@ -211,7 +212,7 @@
         <span>Independent banking directory following State Bank of Pakistan (SBP) &amp; AAOIFI Shariah standards.</span>
       </div>
       <div>
-        <span><i class="fa-solid fa-clock"></i> Benchmark KIBOR &amp; Policy Rates (Last updated: 20 Nov 2026. Source: SBP)</span>
+        <span><i class="fa-solid fa-clock"></i> 1-Year KIBOR: 12.88% (Last updated: 20 Nov 2026. Source: SBP)</span>
       </div>
     </div>
   </aside>
@@ -313,7 +314,7 @@
           <div class="hero-badge">
             <i class="fa-solid fa-shield-halved"></i> Independent Banking Directory of Pakistani Banks
           </div>
-          <h1 class="hero-title">
+          <h1 class="hero-title" aria-label="Find the Right Bank for Your Financial Needs">
             Find the Right Bank for Your <span class="highlight">Financial Needs</span>
           </h1>
           <p class="hero-desc">
@@ -324,7 +325,7 @@
           <form class="hero-search-box global-search-form" action="banks.html" method="GET">
             <div class="hero-search-input-wrap">
               <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" name="search" class="hero-search-input" placeholder="Search by bank name (e.g., Meezan, HBL, Alfalah, UBL)..." required>
+              <input type="text" name="search" class="hero-search-input" placeholder="Search by bank name (e.g., Meezan, HBL, Alfalah, UBL)" required>
             </div>
             <button type="submit" class="btn btn-gold btn-sm">
               <i class="fa-solid fa-arrow-right"></i> Search Banks
@@ -338,7 +339,7 @@
               <span class="hero-stat-label">Branches across Pakistan</span>
             </div>
             <div class="hero-stat-item">
-              <span class="hero-stat-number">6+</span>
+              <span class="hero-stat-number">6</span>
               <span class="hero-stat-label">Full-Fledged Islamic Banks</span>
             </div>
             <div class="hero-stat-item">
@@ -472,9 +473,9 @@
                 </label>
                 <select id="calcCategorySelect" class="form-control">
                   <option value="home-financing" selected>Home Financing (Ghar Aasan / Easy Home)</option>
-                  <option value="auto-financing">Car Financing (Auto Loan / Ijarah)</option>
-                  <option value="personal-financing">Personal Financing (Cash Facility)</option>
-                  <option value="business-financing">Business / SME Working Capital</option>
+                  <option value="auto-financing">Car Financing (Auto Loan / Car Ijarah)</option>
+                  <option value="personal-financing">Personal Financing (Cash Facility / Tawarruq)</option>
+                  <option value="business-financing">Business Financing (Working Capital / SME)</option>
                   <option value="agriculture-financing">Agriculture Financing (Kissan Dost)</option>
                 </select>
               </div>
@@ -724,7 +725,7 @@
             <a href="[TWITTER_URL]" class="btn-icon btn-outline" style="color: var(--white); border-color: rgba(255,255,255,0.2);" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
           </div>
           <div style="margin-top: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.8);">
-            <i class="fa-solid fa-envelope text-gold"></i> <a href="mailto:arhamsaab0@gmail.com" style="color: rgba(255,255,255,0.9); text-decoration: underline;">arhamsaab0@gmail.com</a>
+            <i class="fa-solid fa-envelope text-gold"></i> <a href="mailto:[OWNER_EMAIL]" style="color: rgba(255,255,255,0.9); text-decoration: underline;">[OWNER_EMAIL]</a>
           </div>
         </div>
 
@@ -836,12 +837,12 @@
             <p class="bank-card-desc">${b.short_description}</p>
             <div class="bank-info-table">
               <div class="bank-info-row">
-                <span class="bank-info-label">Network</span>
-                <span class="bank-info-val">${b.branches}</span>
-              </div>
-              <div class="bank-info-row">
                 <span class="bank-info-label">Tagline</span>
                 <span class="bank-info-val"><em>"${b.tagline}"</em></span>
+              </div>
+              <div class="bank-info-row">
+                <span class="bank-info-label">Network</span>
+                <span class="bank-info-val">${b.branches}</span>
               </div>
             </div>
             <div class="bank-card-actions">
@@ -877,6 +878,10 @@
             </div>
             <p class="bank-card-desc">${b.short_description}</p>
             <div class="bank-info-table">
+              <div class="bank-info-row">
+                <span class="bank-info-label">Tagline</span>
+                <span class="bank-info-val"><em>"${b.tagline}"</em></span>
+              </div>
               <div class="bank-info-row">
                 <span class="bank-info-label">Network</span>
                 <span class="bank-info-val">${b.branches}</span>
